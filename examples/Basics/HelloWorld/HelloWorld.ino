@@ -12,13 +12,14 @@
 */
 #include "M5CoreInk.h"
 
-Ink_Sprite InkPageSprite(&M5.M5Ink);  //创建 M5Ink实例
+Ink_Sprite InkPageSprite(&M5.M5Ink);  // 创建 M5Ink实例
 
 /* After CoreInk is started or reset
   the program in the setUp () function will be run, and this part will only be
   run once. 在 CoreInk
   启动或者复位后，即会开始执行setup()函数中的程序，该部分只会执行一次。 */
-void setup() {
+void setup()
+{
     M5.begin();                // Initialize CoreInk. 初始化 CoreInk
     if (!M5.M5Ink.isInit()) {  // check if the initialization is successful.
                                // 检查初始化是否成功
@@ -33,8 +34,9 @@ void setup() {
     }
     InkPageSprite.drawString(35, 50, "Hello World!");  // draw string.
                                                        // 绘制字符串
-    InkPageSprite.pushSprite();  // push the sprite.  推送图片
+    InkPageSprite.pushSprite();                        // push the sprite.  推送图片
 }
 
-void loop() {
+void loop()
+{
 }

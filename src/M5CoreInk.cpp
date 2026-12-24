@@ -1,12 +1,15 @@
 #include "M5CoreInk.h"
 
-M5CoreInk::M5CoreInk(/* args */) {
+M5CoreInk::M5CoreInk(/* args */)
+{
 }
 
-M5CoreInk::~M5CoreInk() {
+M5CoreInk::~M5CoreInk()
+{
 }
 
-int M5CoreInk::begin(bool InkEnable, bool wireEnable, bool SpeakerEnable) {
+int M5CoreInk::begin(bool InkEnable, bool wireEnable, bool SpeakerEnable)
+{
     pinMode(POWER_HOLD_PIN, OUTPUT);
     digitalWrite(POWER_HOLD_PIN, HIGH);  // Hold power
 
@@ -42,7 +45,8 @@ int M5CoreInk::begin(bool InkEnable, bool wireEnable, bool SpeakerEnable) {
     return 0;
 }
 
-void M5CoreInk::update() {
+void M5CoreInk::update()
+{
     BtnUP.read();
     BtnDOWN.read();
     BtnMID.read();
@@ -51,13 +55,15 @@ void M5CoreInk::update() {
     Speaker.update();
 }
 
-void M5CoreInk::shutdown() {
+void M5CoreInk::shutdown()
+{
     M5Ink.deepSleep();
     delay(50);
     esp_deep_sleep_start();
     digitalWrite(POWER_HOLD_PIN, LOW);
 }
-int M5CoreInk::shutdown(int seconds) {
+int M5CoreInk::shutdown(int seconds)
+{
     rtc.disableIRQ();
     rtc.SetAlarmIRQ(seconds);
     gpio_wakeup_enable(GPIO_NUM_19, gpio_int_type_t::GPIO_INTR_LOW_LEVEL);
@@ -66,7 +72,8 @@ int M5CoreInk::shutdown(int seconds) {
 
     return 0;
 }
-int M5CoreInk::shutdown(const RTC_TimeTypeDef &RTC_TimeStruct) {
+int M5CoreInk::shutdown(const RTC_TimeTypeDef &RTC_TimeStruct)
+{
     rtc.disableIRQ();
     rtc.SetAlarmIRQ(RTC_TimeStruct);
     gpio_wakeup_enable(GPIO_NUM_19, gpio_int_type_t::GPIO_INTR_LOW_LEVEL);
@@ -74,8 +81,8 @@ int M5CoreInk::shutdown(const RTC_TimeTypeDef &RTC_TimeStruct) {
     shutdown();
     return 0;
 }
-int M5CoreInk::shutdown(const RTC_DateTypeDef &RTC_DateStruct,
-                        const RTC_TimeTypeDef &RTC_TimeStruct) {
+int M5CoreInk::shutdown(const RTC_DateTypeDef &RTC_DateStruct, const RTC_TimeTypeDef &RTC_TimeStruct)
+{
     rtc.disableIRQ();
     rtc.SetAlarmIRQ(RTC_DateStruct, RTC_TimeStruct);
     gpio_wakeup_enable(GPIO_NUM_19, gpio_int_type_t::GPIO_INTR_LOW_LEVEL);

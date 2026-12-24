@@ -11,9 +11,11 @@ typedef struct RTC_Time {
     int8_t Minutes;
     int8_t Seconds;
     bool VLFlag;
-    RTC_Time() : Hours(), Minutes(), Seconds() {
+    RTC_Time() : Hours(), Minutes(), Seconds()
+    {
     }
-    RTC_Time(int8_t h, int8_t m, int8_t s) : Hours(h), Minutes(m), Seconds(s) {
+    RTC_Time(int8_t h, int8_t m, int8_t s) : Hours(h), Minutes(m), Seconds(s)
+    {
     }
 } RTC_TimeTypeDef;
 
@@ -22,15 +24,16 @@ typedef struct RTC_Date {
     int8_t Month;
     int8_t Date;
     int16_t Year;
-    RTC_Date() : WeekDay(), Month(), Date(), Year() {
+    RTC_Date() : WeekDay(), Month(), Date(), Year()
+    {
     }
-    RTC_Date(int8_t w, int8_t m, int8_t d, int16_t y)
-        : WeekDay(w), Month(m), Date(d), Year(y) {
+    RTC_Date(int8_t w, int8_t m, int8_t d, int16_t y) : WeekDay(w), Month(m), Date(d), Year(y)
+    {
     }
 } RTC_DateTypeDef;
 
 class RTC {
-   public:
+public:
     RTC();
 
     void begin(void);
@@ -45,13 +48,12 @@ class RTC {
 
     int SetAlarmIRQ(int afterSeconds);
     int SetAlarmIRQ(const RTC_TimeTypeDef &RTC_TimeStruct);
-    int SetAlarmIRQ(const RTC_DateTypeDef &RTC_DateStruct,
-                    const RTC_TimeTypeDef &RTC_TimeStruct);
+    int SetAlarmIRQ(const RTC_DateTypeDef &RTC_DateStruct, const RTC_TimeTypeDef &RTC_TimeStruct);
 
     void clearIRQ();
     void disableIRQ();
 
-   public:
+public:
     uint8_t Second;
     uint8_t Minute;
     uint8_t Hour;
@@ -64,7 +66,7 @@ class RTC {
 
     uint8_t asc[14];
 
-   private:
+private:
     void Bcd2asc(void);
     void DataMask();
     void Str2Time(void);
@@ -74,7 +76,7 @@ class RTC {
 
     I2C_DEVICE _i2c;
 
-   private:
+private:
     /*定义数组用来存储读取的时间数据 */
     uint8_t trdata[7];
     /*定义数组用来存储转换的 asc 码时间数据*/

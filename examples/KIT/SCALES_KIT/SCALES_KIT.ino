@@ -37,7 +37,8 @@ M5Canvas canvas(&display);
 
 HX711 scale;
 
-void setup() {
+void setup()
+{
     M5.begin();
 
     display.begin();
@@ -67,7 +68,8 @@ char info[100];
 
 float last_weight = 0;
 
-void loop() {
+void loop()
+{
     float weight = scale.get_units(20) / 1000.0;
     if (weight != last_weight) {
         canvas.clear();
@@ -103,8 +105,7 @@ void loop() {
             canvas.setTextSize(1);
             canvas.drawString("calibration:" + String(kg) + "kg", 100, 100);
             canvas.drawString("press MID comfirm", 100, 20);
-            canvas.drawString("press UP/DOWN change calibration value", 100,
-                              40);
+            canvas.drawString("press UP/DOWN change calibration value", 100, 40);
             canvas.pushSprite(0, 0);
             if (M5.BtnDOWN.isPressed()) {
                 kg--;
@@ -120,8 +121,7 @@ void loop() {
         long kg_adc = scale.read_average(20);
         kg_adc      = kg_adc - scale.get_offset();
         scale.set_scale(kg_adc / (kg * 1000.0));
-        canvas.drawString("Set Scale: " + String(kg_adc / (kg * 1000.0)), 100,
-                          100);
+        canvas.drawString("Set Scale: " + String(kg_adc / (kg * 1000.0)), 100, 100);
         canvas.pushSprite(0, 0);
         delay(500);
     }

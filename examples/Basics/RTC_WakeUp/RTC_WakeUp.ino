@@ -12,12 +12,13 @@
 */
 #include "M5CoreInk.h"
 
-Ink_Sprite InkPageSprite(&M5.M5Ink);  //创建 M5Ink实例
+Ink_Sprite InkPageSprite(&M5.M5Ink);  // 创建 M5Ink实例
 
-void setup() {
+void setup()
+{
     M5.begin();                      // Initialize CoreInk. 初始化 CoreInk
-    digitalWrite(LED_EXT_PIN, LOW);  //设置 LED_EXT_PIN 为低电平
-    if (!M5.M5Ink.isInit()) {        //判断 M5Ink 是否初始化成功
+    digitalWrite(LED_EXT_PIN, LOW);  // 设置 LED_EXT_PIN 为低电平
+    if (!M5.M5Ink.isInit()) {        // 判断 M5Ink 是否初始化成功
         Serial.printf("Ink Init failed");
         while (1) delay(100);
     }
@@ -27,13 +28,13 @@ void setup() {
     if (InkPageSprite.creatSprite(0, 0, 200, 200, true) != 0) {
         Serial.printf("Ink Sprite create failed");
     }
-    InkPageSprite.drawString(
-        10, 50, "Press PWR Btn for sleep");  //在图像区域内绘制字符串
+    InkPageSprite.drawString(10, 50, "Press PWR Btn for sleep");  // 在图像区域内绘制字符串
     InkPageSprite.drawString(15, 80, "after 5 sec wakeup.");
-    InkPageSprite.pushSprite();  //将图像区域内的内容推送到屏幕上
+    InkPageSprite.pushSprite();  // 将图像区域内的内容推送到屏幕上
 }
 
-void loop() {
+void loop()
+{
     // Press PWR Btn for sleep , after 5 sec wakeup.
     // Press POWER Button for sleep, after 5 sec wake up.
     if (M5.BtnPWR.wasPressed()) {

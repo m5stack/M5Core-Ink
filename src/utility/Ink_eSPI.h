@@ -19,9 +19,9 @@
 #define INK_CLEAR_MODE1 1
 
 class Ink_eSPI : public M5GFX {
-   public:
+public:
     Ink_eSPI()
-        : M5GFX(){
+        : M5GFX() {
 
           };
     void begin();
@@ -34,7 +34,8 @@ class Ink_eSPI : public M5GFX {
     int drawBuff(uint8_t* lastbuff, uint8_t* buff, size_t size);
 
     void switchMode(epd_mode_t mode);
-    epd_mode_t getMode() {
+    epd_mode_t getMode()
+    {
         return _mode;
     }
 
@@ -42,7 +43,7 @@ class Ink_eSPI : public M5GFX {
     void powerHVON();
     void powerHVOFF();
 
-   private:
+private:
     bool _isInit = false;
     int32_t _width, _height;
     epd_mode_t _mode = epd_text;

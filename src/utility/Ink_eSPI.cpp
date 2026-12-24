@@ -1,6 +1,7 @@
 #include "Ink_eSPI.h"
 
-void Ink_eSPI::begin() {
+void Ink_eSPI::begin()
+{
     M5GFX::begin();
     M5GFX::setEpdMode(epd_mode_t::epd_text);
     M5GFX::invertDisplay(true);
@@ -10,18 +11,21 @@ void Ink_eSPI::begin() {
     _height = 200;
 }
 
-int Ink_eSPI::clear(int mode) {
+int Ink_eSPI::clear(int mode)
+{
     M5GFX::clear(TFT_BLACK);
     M5GFX::fillScreen(TFT_BLACK);
     return 0;
 }
 
-[[deprecated("clearDSRAM is deprecated")]] int Ink_eSPI::clearDSRAM() {
+[[deprecated("clearDSRAM is deprecated")]] int Ink_eSPI::clearDSRAM()
+{
     M5GFX::clear();
     return 0;
 }
 
-int Ink_eSPI::drawBuff(uint8_t *buff, bool bitMode) {
+int Ink_eSPI::drawBuff(uint8_t *buff, bool bitMode)
+{
     if (bitMode) {
         size_t _pixsize = _width * _height;
         size_t _bitsize = _pixsize / 8;
@@ -49,27 +53,33 @@ int Ink_eSPI::drawBuff(uint8_t *buff, bool bitMode) {
     return 0;
 }
 
-int Ink_eSPI::drawBuff(uint8_t *lastbuff, uint8_t *buff, size_t size) {
+int Ink_eSPI::drawBuff(uint8_t *lastbuff, uint8_t *buff, size_t size)
+{
     M5GFX::pushImage(0, 0, _width, _height, buff);
     return 0;
 }
 
-bool Ink_eSPI::isInit() {
+bool Ink_eSPI::isInit()
+{
     return _isInit;
 }
 
-void Ink_eSPI::switchMode(epd_mode_t mode) {
+void Ink_eSPI::switchMode(epd_mode_t mode)
+{
     M5GFX::setEpdMode(epd_mode_t::epd_quality);
 }
 
-void Ink_eSPI::deepSleep() {
+void Ink_eSPI::deepSleep()
+{
     M5GFX::sleep();
 }
 
-void Ink_eSPI::powerHVON() {
+void Ink_eSPI::powerHVON()
+{
     M5GFX::powerSaveOff();
 }
 
-void Ink_eSPI::powerHVOFF() {
+void Ink_eSPI::powerHVOFF()
+{
     M5GFX::powerSaveOn();
 }

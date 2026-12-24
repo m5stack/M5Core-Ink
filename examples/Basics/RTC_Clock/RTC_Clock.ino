@@ -33,7 +33,8 @@ const int daylightOffset_sec = 3600;
 
 Ink_Sprite TimePageSprite(&M5.M5Ink);
 
-void printLocalTimeAndSetRTC() {
+void printLocalTimeAndSetRTC()
+{
     struct tm timeinfo;
 
     if (getLocalTime(&timeinfo) == false) {
@@ -55,7 +56,8 @@ void printLocalTimeAndSetRTC() {
     M5.rtc.SetDate(&date);
 }
 
-void getNTPTime() {
+void getNTPTime()
+{
     // Try to connect for 10 seconds
     uint32_t connect_timeout = millis() + 10000;
 
@@ -90,7 +92,8 @@ void getNTPTime() {
     WiFi.mode(WIFI_OFF);
 }
 
-void drawTimeAndDate(RTC_TimeTypeDef time, RTC_DateTypeDef date) {
+void drawTimeAndDate(RTC_TimeTypeDef time, RTC_DateTypeDef date)
+{
     char buf[20] = {0};
     sprintf(buf, "%02d:%02d", time.Hours, time.Minutes);
     TimePageSprite.drawString(40, 20, buf, &AsciiFont24x48);
@@ -99,7 +102,8 @@ void drawTimeAndDate(RTC_TimeTypeDef time, RTC_DateTypeDef date) {
     TimePageSprite.drawString(4, 70, buf, &AsciiFont24x48);
 }
 
-void setup() {
+void setup()
+{
     // Check power on reason before calling M5.begin()
     //  which calls Rtc.begin() which clears the timer flag.
     uint8_t data = 0;
@@ -178,5 +182,6 @@ void setup() {
     M5.shutdown(58);
 }
 
-void loop() {
+void loop()
+{
 }

@@ -26,7 +26,8 @@
 #define NTP_SERVER2   "ntp1.aliyun.com"
 #define NTP_SERVER3   "ntp2.aliyun.com"
 
-void setup(void) {
+void setup(void)
+{
     auto cfg = M5.config();
 
     cfg.external_rtc  = true;
@@ -51,8 +52,7 @@ void setup(void) {
         Serial.println("\r\n NTP Connected.");
 
         time_t t = time(nullptr) + 1;
-        while (t > time(nullptr))
-            ;
+        while (t > time(nullptr));
 
         M5.Rtc.setDateTime(localtime(&t));
     }
@@ -86,6 +86,7 @@ void setup(void) {
     M5.Power.powerOff();
 }
 
-void loop(void) {
+void loop(void)
+{
     delay(100);
 }

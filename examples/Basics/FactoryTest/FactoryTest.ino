@@ -12,11 +12,13 @@ uint8_t second = 0, minutes = 0;
 
 bool testMode = false;
 
-void set_led(bool status) {
+void set_led(bool status)
+{
     digitalWrite(LED_EXT_PIN, !status);
 }
 
-void timer_wakeup_test() {
+void timer_wakeup_test()
+{
     M5.M5Ink.setEpdMode(epd_mode_t::epd_quality);
     M5.M5Ink.clear();  // clear the screen. 清屏
     TimePageSprite.clear();
@@ -35,13 +37,13 @@ void timer_wakeup_test() {
     }
 }
 
-void drawImageToSprite(int posX, int posY, image_t *imagePtr,
-                       Ink_Sprite *sprite) {
-    sprite->drawBuff(posX, posY, imagePtr->width, imagePtr->height,
-                     imagePtr->ptr);
+void drawImageToSprite(int posX, int posY, image_t *imagePtr, Ink_Sprite *sprite)
+{
+    sprite->drawBuff(posX, posY, imagePtr->width, imagePtr->height, imagePtr->ptr);
 }
 
-void drawTime(RTC_TimeTypeDef *time) {
+void drawTime(RTC_TimeTypeDef *time)
+{
     drawImageToSprite(10, 48, &num55[time->Hours / 10], &TimePageSprite);
     drawImageToSprite(50, 48, &num55[time->Hours % 10], &TimePageSprite);
     drawImageToSprite(90, 48, &num55[10], &TimePageSprite);
@@ -49,7 +51,8 @@ void drawTime(RTC_TimeTypeDef *time) {
     drawImageToSprite(150, 48, &num55[time->Minutes % 10], &TimePageSprite);
 }
 
-void drawDate(RTC_DateTypeDef *date) {
+void drawDate(RTC_DateTypeDef *date)
+{
     int posX = 15, num = 0;
     for (int i = 0; i < 4; i++) {
         num = (date->Year / int(pow(10, 3 - i)) % 10);
@@ -59,8 +62,7 @@ void drawDate(RTC_DateTypeDef *date) {
     drawImageToSprite(posX, 124, &num18x29[10], &TimePageSprite);
     posX += 17;
 
-    drawImageToSprite(posX, 124, &num18x29[date->Month / 10 % 10],
-                      &TimePageSprite);
+    drawImageToSprite(posX, 124, &num18x29[date->Month / 10 % 10], &TimePageSprite);
     posX += 17;
     drawImageToSprite(posX, 124, &num18x29[date->Month % 10], &TimePageSprite);
     posX += 17;
@@ -68,20 +70,18 @@ void drawDate(RTC_DateTypeDef *date) {
     drawImageToSprite(posX, 124, &num18x29[10], &TimePageSprite);
     posX += 17;
 
-    drawImageToSprite(posX, 124, &num18x29[date->Date / 10 % 10],
-                      &TimePageSprite);
+    drawImageToSprite(posX, 124, &num18x29[date->Date / 10 % 10], &TimePageSprite);
     posX += 17;
     drawImageToSprite(posX, 124, &num18x29[date->Date % 10], &TimePageSprite);
     posX += 17;
 }
 
-float getBatVoltage() {
+float getBatVoltage()
+{
     analogSetPinAttenuation(35, ADC_11db);
     esp_adc_cal_characteristics_t *adc_chars =
-        (esp_adc_cal_characteristics_t *)calloc(
-            1, sizeof(esp_adc_cal_characteristics_t));
-    esp_adc_cal_characterize(ADC_UNIT_1, ADC_ATTEN_DB_11, ADC_WIDTH_BIT_12,
-                             3600, adc_chars);
+        (esp_adc_cal_characteristics_t *)calloc(1, sizeof(esp_adc_cal_characteristics_t));
+    esp_adc_cal_characterize(ADC_UNIT_1, ADC_ATTEN_DB_11, ADC_WIDTH_BIT_12, 3600, adc_chars);
     uint16_t ADCValue = analogRead(35);
 
     uint32_t BatVolmV = esp_adc_cal_raw_to_voltage(ADCValue, adc_chars);
@@ -90,12 +90,14 @@ float getBatVoltage() {
     return BatVol;
 }
 
-void drawScanWifi() {
+void drawScanWifi()
+{
     M5.M5Ink.clear();
     TimePageSprite.clear();
 }
 
-void drawWarning(const char *str) {
+void drawWarning(const char *str)
+{
     M5.M5Ink.clear();
     TimePageSprite.clear(CLEAR_DRAWBUFF | CLEAR_LASTBUFF);
     drawImageToSprite(76, 40, &warningImage, &TimePageSprite);
@@ -103,7 +105,8 @@ void drawWarning(const char *str) {
     TimePageSprite.pushSprite();
 }
 
-void drawTimePage() {
+void drawTimePage()
+{
     M5.rtc.GetTime(&RTCtime);
     drawTime(&RTCtime);
     minutes = RTCtime.Minutes;
@@ -112,7 +115,8 @@ void drawTimePage() {
     TimePageSprite.pushSprite();
 }
 
-void testPage() {
+void testPage()
+{
     M5.M5Ink.setEpdMode(epd_mode_t::epd_quality);
     uint8_t buttonMark = 0x00, buttonMarkSave = 0;
     WiFi.mode(WIFI_STA);
@@ -121,8 +125,7 @@ void testPage() {
 
     M5.M5Ink.clear();
     TimePageSprite.clear();
-    TimePageSprite.drawString(10, 41, "wifi scanning...",
-                              &fonts::AsciiFont8x16);
+    TimePageSprite.drawString(10, 41, "wifi scanning...", &fonts::AsciiFont8x16);
     TimePageSprite.pushSprite();
     TimePageSprite.clear();
     M5.M5Ink.setEpdMode(epd_mode_t::epd_text);
@@ -133,16 +136,14 @@ void testPage() {
     const char BtnEXTStr[]  = "Btn EXT Pressed";
     const char BtnPWRStr[]  = "Btn PWR Pressed";
 
-    const char *strPtrBuff[5] = {BtnUPStr, BtnDOWNStr, BtnMIDStr, BtnEXTStr,
-                                 BtnPWRStr};
+    const char *strPtrBuff[5] = {BtnUPStr, BtnDOWNStr, BtnMIDStr, BtnEXTStr, BtnPWRStr};
 
     char timeStrbuff[64];
     M5.rtc.GetTime(&RTCtime);
     M5.rtc.GetDate(&RTCDate);
 
-    sprintf(timeStrbuff, "%d/%02d/%02d %02d:%02d:%02d", RTCDate.Year,
-            RTCDate.Month, RTCDate.Date, RTCtime.Hours, RTCtime.Minutes,
-            RTCtime.Seconds);
+    sprintf(timeStrbuff, "%d/%02d/%02d %02d:%02d:%02d", RTCDate.Year, RTCDate.Month, RTCDate.Date, RTCtime.Hours,
+            RTCtime.Minutes, RTCtime.Seconds);
 
     TimePageSprite.drawString(10, 5, timeStrbuff);
 
@@ -180,8 +181,7 @@ void testPage() {
         if (WifiRes == -2) {
         } else if (WifiRes == -1) {
         } else if (WifiRes == 0) {
-            TimePageSprite.drawString(10, 41, "no networks found",
-                                      &fonts::AsciiFont8x16);
+            TimePageSprite.drawString(10, 41, "no networks found", &fonts::AsciiFont8x16);
             break;
         } else {
             String SSIDStr = WiFi.SSID(0);
@@ -191,8 +191,7 @@ void testPage() {
             }
             int32_t rssi = (WiFi.RSSI(0) < -100) ? -100 : WiFi.RSSI(0);
             sprintf(wifiStrBuff, "wifi %s  r:%d", SSIDStr.c_str(), rssi);
-            TimePageSprite.drawString(10, 41, wifiStrBuff,
-                                      &fonts::AsciiFont8x16);
+            TimePageSprite.drawString(10, 41, wifiStrBuff, &fonts::AsciiFont8x16);
             break;
         }
         delay(100);
@@ -213,8 +212,7 @@ void testPage() {
             int index    = 0;
             while (!((mark >> index) & 0x01)) index++;
             Serial.printf("index = %d\r\n", index);
-            TimePageSprite.drawString(10, 59 + (index * 18), strPtrBuff[index],
-                                      &fonts::AsciiFont8x16);
+            TimePageSprite.drawString(10, 59 + (index * 18), strPtrBuff[index], &fonts::AsciiFont8x16);
             TimePageSprite.pushSprite();
             buttonMarkSave = buttonMark;
             // digitalWrite(21,(pinFlag)?HIGH:LOW);
@@ -332,7 +330,8 @@ void testPage() {
     TimePageSprite.clear(CLEAR_DRAWBUFF | CLEAR_LASTBUFF);
 }
 
-void WifiScanPage() {
+void WifiScanPage()
+{
     M5.M5Ink.setEpdMode(epd_mode_t::epd_quality);
     WiFi.mode(WIFI_STA);
     WiFi.disconnect();
@@ -351,8 +350,7 @@ void WifiScanPage() {
         if (WifiRes == -2) {
         } else if (WifiRes == -1) {
         } else if (WifiRes == 0) {
-            TimePageSprite.drawString(10, 41, "no networks found",
-                                      &fonts::AsciiFont8x16);
+            TimePageSprite.drawString(10, 41, "no networks found", &fonts::AsciiFont8x16);
             break;
         } else {
             TimePageSprite.clear();
@@ -366,12 +364,10 @@ void WifiScanPage() {
                 }
                 int32_t rssi = (WiFi.RSSI(i) < -100) ? -100 : WiFi.RSSI(i);
                 sprintf(wifiStrBuff, "SSID:%s", SSIDStr.c_str());
-                TimePageSprite.drawString(10, 50 + i * 18, wifiStrBuff,
-                                          &fonts::AsciiFont8x16);
+                TimePageSprite.drawString(10, 50 + i * 18, wifiStrBuff, &fonts::AsciiFont8x16);
 
                 sprintf(wifiStrBuff, "%02ddb", rssi);
-                TimePageSprite.drawString(150, 50 + i * 18, wifiStrBuff,
-                                          &fonts::AsciiFont8x16);
+                TimePageSprite.drawString(150, 50 + i * 18, wifiStrBuff, &fonts::AsciiFont8x16);
             }
             wifiReadyFlag = true;
             WiFi.scanDelete();
@@ -395,7 +391,8 @@ void WifiScanPage() {
     TimePageSprite.clear(CLEAR_DRAWBUFF | CLEAR_LASTBUFF);
 }
 
-void flushTimePage() {
+void flushTimePage()
+{
     M5.M5Ink.setEpdMode(epd_mode_t::epd_quality);
     M5.M5Ink.clear();
     TimePageSprite.clear(CLEAR_DRAWBUFF | CLEAR_LASTBUFF);
@@ -429,7 +426,8 @@ void flushTimePage() {
     TimePageSprite.clear(CLEAR_DRAWBUFF | CLEAR_LASTBUFF);
 }
 
-void checkBatteryVoltage(bool powerDownFlag) {
+void checkBatteryVoltage(bool powerDownFlag)
+{
     float batVol = getBatVoltage();
     Serial.printf("Bat Voltage %.2f\r\n", batVol);
 
@@ -445,7 +443,8 @@ void checkBatteryVoltage(bool powerDownFlag) {
     }
 }
 
-void checkRTC() {
+void checkRTC()
+{
     M5.rtc.GetTime(&RTCtime);
     if (RTCtime.Seconds == RTCTimeSave.Seconds) {
         drawWarning("RTC Error");
@@ -457,7 +456,8 @@ void checkRTC() {
     }
 }
 
-void setup() {
+void setup()
+{
     M5.begin();
 
     digitalWrite(LED_EXT_PIN, LOW);
@@ -495,7 +495,8 @@ void setup() {
     M5.Speaker.mute();
 }
 
-void loop() {
+void loop()
+{
     flushTimePage();
     WifiScanPage();
 

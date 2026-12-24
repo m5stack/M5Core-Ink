@@ -12,24 +12,25 @@
 */
 #include "M5CoreInk.h"
 
-Ink_Sprite InkPageSprite(&M5.M5Ink);  //创建 M5Ink实例
+Ink_Sprite InkPageSprite(&M5.M5Ink);  // 创建 M5Ink实例
 
 RTC_TimeTypeDef RTCtime;
 RTC_DateTypeDef RTCDate;
 
 char timeStrbuff[64];
 
-void flushTime() {
+void flushTime()
+{
     M5.rtc.GetTime(&RTCtime);  // Get RTC time. 获取RTC时间
     M5.rtc.GetDate(&RTCDate);  // Get RTC date. 获取RTC日期
-    sprintf(timeStrbuff, "%d/%02d/%02d %02d:%02d:%02d", RTCDate.Year,
-            RTCDate.Month, RTCDate.Date, RTCtime.Hours, RTCtime.Minutes,
-            RTCtime.Seconds);
+    sprintf(timeStrbuff, "%d/%02d/%02d %02d:%02d:%02d", RTCDate.Year, RTCDate.Month, RTCDate.Date, RTCtime.Hours,
+            RTCtime.Minutes, RTCtime.Seconds);
     InkPageSprite.drawString(10, 100, timeStrbuff);  // Draw time. 绘制时间
-    InkPageSprite.pushSprite();  // push the sprite. 推送图片
+    InkPageSprite.pushSprite();                      // push the sprite. 推送图片
 }
 
-void setupTime() {
+void setupTime()
+{
     RTCtime.Hours   = 23;
     RTCtime.Minutes = 33;
     RTCtime.Seconds = 33;
@@ -41,7 +42,8 @@ void setupTime() {
     M5.rtc.SetDate(&RTCDate);  // Set RTC date. 设置RTC日期
 }
 
-void setup() {
+void setup()
+{
     M5.begin();                // Initialize CoreInk. 初始化 CoreInk
     if (!M5.M5Ink.isInit()) {  // check if the initialization is successful.
                                // 检查初始化是否成功
@@ -57,7 +59,8 @@ void setup() {
     setupTime();
 }
 
-void loop() {
+void loop()
+{
     flushTime();
     delay(15000);
 }

@@ -1,15 +1,18 @@
 #include "BM8563.h"
 
-RTC::RTC() {
+RTC::RTC()
+{
 }
 
-void RTC::begin(void) {
+void RTC::begin(void)
+{
     _i2c.begin(&Wire1, 21, 22);
     _i2c.writeByte(BM8563_I2C_ADDR, 0x00, 0x00);
     _i2c.writeByte(BM8563_I2C_ADDR, 0x0E, 0x03);
 }
 
-void RTC::GetBm8563Time(void) {
+void RTC::GetBm8563Time(void)
+{
     if (_i2c.readBytes(BM8563_I2C_ADDR, 0x02, trdata, 7)) {
         DataMask();
         Bcd2asc();
@@ -17,7 +20,8 @@ void RTC::GetBm8563Time(void) {
     }
 }
 
-void RTC::Str2Time(void) {
+void RTC::Str2Time(void)
+{
     Second = (asc[0] - 0x30) * 10 + asc[1] - 0x30;
     Minute = (asc[2] - 0x30) * 10 + asc[3] - 0x30;
     Hour   = (asc[4] - 0x30) * 10 + asc[5] - 0x30;
@@ -30,7 +34,8 @@ void RTC::Str2Time(void) {
   */
 }
 
-void RTC::DataMask() {
+void RTC::DataMask()
+{
     trdata[0] = trdata[0] & 0x7f;  // 秒
     trdata[1] = trdata[1] & 0x7f;  // 分
     trdata[2] = trdata[2] & 0x3f;  // 时
@@ -49,25 +54,28 @@ void RTC::DataMask() {
 入口参数：
 返 回 值：无
 ***********************************************************************/
-void RTC::Bcd2asc(void) {
+void RTC::Bcd2asc(void)
+{
     uint8_t i, j;
     for (j = 0, i = 0; i < 7; i++) {
-        asc[j++] =
-            (trdata[i] & 0xf0) >> 4 | 0x30; /*格式为: 秒 分 时 日 月 星期 年 */
+        asc[j++] = (trdata[i] & 0xf0) >> 4 | 0x30; /*格式为: 秒 分 时 日 月 星期 年 */
         asc[j++] = (trdata[i] & 0x0f) | 0x30;
     }
 }
 
-uint8_t RTC::bcd2ToByte(uint8_t value) {
+uint8_t RTC::bcd2ToByte(uint8_t value)
+{
     return ((value >> 4) * 10) + (value & 0x0F);
 }
 
-uint8_t RTC::byteToBcd2(uint8_t value) {
+uint8_t RTC::byteToBcd2(uint8_t value)
+{
     std::uint_fast8_t bcdhigh = value / 10;
     return (bcdhigh << 4) | (value - (bcdhigh * 10));
 }
 
-void RTC::GetTime(RTC_TimeTypeDef *RTC_TimeStruct) {
+void RTC::GetTime(RTC_TimeTypeDef *RTC_TimeStruct)
+{
     uint8_t buf[3] = {0};
     if (_i2c.readBytes(BM8563_I2C_ADDR, 0x02, buf, 3)) {
         RTC_TimeStruct->VLFlag  = (buf[0] & 0x80) >> 7;
@@ -77,40 +85,40 @@ void RTC::GetTime(RTC_TimeTypeDef *RTC_TimeStruct) {
     }
 }
 
-void RTC::SetTime(RTC_TimeTypeDef *RTC_TimeStruct) {
+void RTC::SetTime(RTC_TimeTypeDef *RTC_TimeStruct)
+{
     if (RTC_TimeStruct == NULL) return;
 
-    uint8_t buf[] = {byteToBcd2(RTC_TimeStruct->Seconds),
-                     byteToBcd2(RTC_TimeStruct->Minutes),
+    uint8_t buf[] = {byteToBcd2(RTC_TimeStruct->Seconds), byteToBcd2(RTC_TimeStruct->Minutes),
                      byteToBcd2(RTC_TimeStruct->Hours)};
 
     _i2c.writeBytes(BM8563_I2C_ADDR, 0x02, buf, sizeof(buf));
 }
 
-void RTC::GetDate(RTC_DateTypeDef *RTC_DateStruct) {
+void RTC::GetDate(RTC_DateTypeDef *RTC_DateStruct)
+{
     uint8_t buf[4] = {0};
     if (_i2c.readBytes(BM8563_I2C_ADDR, 0x05, buf, 4)) {
         RTC_DateStruct->Date    = bcd2ToByte(buf[0] & 0x3f);
         RTC_DateStruct->WeekDay = bcd2ToByte(buf[1] & 0x07);
         RTC_DateStruct->Month   = bcd2ToByte(buf[2] & 0x1f);
-        RTC_DateStruct->Year =
-            bcd2ToByte(buf[3] & 0xff) + ((0x80 & buf[2]) ? 1900 : 2000);
+        RTC_DateStruct->Year    = bcd2ToByte(buf[3] & 0xff) + ((0x80 & buf[2]) ? 1900 : 2000);
     }
 }
 
-void RTC::SetDate(RTC_DateTypeDef *RTC_DateStruct) {
+void RTC::SetDate(RTC_DateTypeDef *RTC_DateStruct)
+{
     if (RTC_DateStruct == NULL) return;
 
-    uint8_t buf[] = {byteToBcd2(RTC_DateStruct->Date),
-                     byteToBcd2(RTC_DateStruct->WeekDay),
-                     (std::uint8_t)(byteToBcd2(RTC_DateStruct->Month) +
-                                    (RTC_DateStruct->Year < 2000 ? 0x80 : 0)),
+    uint8_t buf[] = {byteToBcd2(RTC_DateStruct->Date), byteToBcd2(RTC_DateStruct->WeekDay),
+                     (std::uint8_t)(byteToBcd2(RTC_DateStruct->Month) + (RTC_DateStruct->Year < 2000 ? 0x80 : 0)),
                      byteToBcd2(RTC_DateStruct->Year % 100)};
 
     _i2c.writeBytes(BM8563_I2C_ADDR, 0x05, buf, sizeof(buf));
 }
 
-int RTC::SetAlarmIRQ(int afterSeconds) {
+int RTC::SetAlarmIRQ(int afterSeconds)
+{
     std::uint8_t reg_value = _i2c.readByte(BM8563_I2C_ADDR, 0x01) & ~0x0C;
 
     if (afterSeconds < 0) {  // disable timer
@@ -140,7 +148,8 @@ int RTC::SetAlarmIRQ(int afterSeconds) {
     return afterSeconds * div;
 }
 
-int RTC::SetAlarmIRQ(const RTC_TimeTypeDef &RTC_TimeStruct) {
+int RTC::SetAlarmIRQ(const RTC_TimeTypeDef &RTC_TimeStruct)
+{
     uint8_t irq_enable = false;
     uint8_t out_buf[4] = {0x80, 0x80, 0x80, 0x80};
 
@@ -173,8 +182,8 @@ int RTC::SetAlarmIRQ(const RTC_TimeTypeDef &RTC_TimeStruct) {
     return irq_enable ? 1 : 0;
 }
 
-int RTC::SetAlarmIRQ(const RTC_DateTypeDef &RTC_DateStruct,
-                     const RTC_TimeTypeDef &RTC_TimeStruct) {
+int RTC::SetAlarmIRQ(const RTC_DateTypeDef &RTC_DateStruct, const RTC_TimeTypeDef &RTC_TimeStruct)
+{
     uint8_t irq_enable = false;
     uint8_t out_buf[4] = {0x80, 0x80, 0x80, 0x80};
 
@@ -214,11 +223,13 @@ int RTC::SetAlarmIRQ(const RTC_DateTypeDef &RTC_DateStruct,
     return irq_enable ? 1 : 0;
 }
 
-void RTC::clearIRQ() {
+void RTC::clearIRQ()
+{
     _i2c.writeBitOff(BM8563_I2C_ADDR, 0x01, 0x0C);
 }
 
-void RTC::disableIRQ() {
+void RTC::disableIRQ()
+{
     // disable alerm (bit7:1=disabled)
     static constexpr const std::uint8_t buf[4] = {0x80, 0x80, 0x80, 0x80};
     _i2c.writeBytes(BM8563_I2C_ADDR, 0x09, (uint8_t *)buf, 4);

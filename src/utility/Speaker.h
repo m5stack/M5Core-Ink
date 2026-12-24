@@ -13,7 +13,7 @@ extern "C" {
 #endif /* __cplusplus */
 
 class SPEAKER {
-   public:
+public:
     SPEAKER(void);
 
     void begin();
@@ -29,7 +29,7 @@ class SPEAKER {
     void setVolume(uint8_t volume);
     void playMusic(const uint8_t *music_data, uint16_t sample_rate);
 
-   private:
+private:
     uint32_t _count;
     uint8_t _volume;
     uint16_t _beep_duration;
